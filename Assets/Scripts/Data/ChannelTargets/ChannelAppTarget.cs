@@ -20,6 +20,15 @@ namespace Data.ChannelTargets
                 // windows special treatment
                 #if UNITY_STANDALONE_WIN
                 System.Diagnostics.Process.Start(linkedChannel.info.packageName, data);
+                #elif UNITY_STANDALONE_OSX
+                    if (string.IsNullOrWhiteSpace(data))
+                        {
+                            System.Diagnostics.Process.Start("open", $"-a \"{linkedChannel.info.packageName}\"");
+                        }
+                        else
+                        {
+                            System.Diagnostics.Process.Start("open", $"-a \"{linkedChannel.info.packageName}\" --args {data}");
+                        }
                 #else
                 AndroidLinker.LaunchApp(linkedChannel.info,activity,data,extra);
                 #endif
